@@ -125,8 +125,11 @@ where
             None => {
                 this.end_of_content = true;
 
+                // Indeterminate-length content ends with a zero terminator, and
+                // the following (empty) trailer field section ends with its own
+                // zero terminator (RFC 9292, Section 3.2).
                 return Poll::Ready(match this.kind {
-                    EncodedMessageKind::IndeterminateLength => Some(Ok([0][..].into())),
+                    EncodedMessageKind::IndeterminateLength => Some(Ok([0, 0][..].into())),
                     EncodedMessageKind::KnownLength => None,
                 });
             }
