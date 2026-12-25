@@ -95,8 +95,8 @@ async fn indeterminate_length() {
                 // Chunk
                 b"\x33Hello World! My content includes a trailing CRLF.\r\n",
 
-            // Content Terminator
-            &[0x00],
+            // Content Terminator, then Trailer Field Section Terminator
+            &[0x00, 0x00],
     ]).await;
 }
 
@@ -109,7 +109,7 @@ async fn indeterminate_length_empty() {
 
     assert_chunks(
         encode_response(res),
-        &[INDETERMINATE_LENGTH_HEADERS, &[0x00]],
+        &[INDETERMINATE_LENGTH_HEADERS, &[0x00, 0x00]],
     )
     .await;
 }
@@ -132,7 +132,7 @@ async fn indeterminate_length_empty_content_chunk() {
             b"\x0dHello World! ",
             &[],
             b"\x26My content includes a trailing CRLF.\r\n",
-            &[0x00],
+            &[0x00, 0x00],
         ],
     )
     .await;

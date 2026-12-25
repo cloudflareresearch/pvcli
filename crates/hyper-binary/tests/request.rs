@@ -478,6 +478,7 @@ async fn encode_example_request() {
         INDETERMINATE_LENGTH_HEADERS,
         INDETERMINATE_LENGTH_CONTENT,
         INDETERMINATE_LENGTH_CONTENT_TERMINATOR,
+        INDETERMINATE_LENGTH_TRAILER_TERMINATOR,
     ]
     .into_iter()
     .flatten()
